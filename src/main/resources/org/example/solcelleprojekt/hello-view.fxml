@@ -1,16 +1,179 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="org.example.solcelleprojekt.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<TabPane prefHeight="1080.0" prefWidth="1440.0"
+         tabClosingPolicy="UNAVAILABLE"
+         xmlns="http://javafx.com/javafx/17.0.12"
+         xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="org.example.solcelleprojekt.HelloController">
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+    <tabs>
+        <Tab text="Daglig produktion">
+            <content>
+                <AnchorPane prefHeight="810.0" prefWidth="1440.0">
+                    <children>
+
+                        <ChoiceBox fx:id="dailyProductionSolarPanelSelector"
+                                   layoutY="53.0"
+                                   prefWidth="150.0"
+                                   AnchorPane.leftAnchor="14.0" />
+
+                        <Label layoutY="23.0"
+                               AnchorPane.leftAnchor="14.0"
+                               text="Vælg Solpanel" />
+
+                        <DatePicker fx:id="dailyProductionDatePicker"
+                                    layoutY="53.0"
+                                    AnchorPane.rightAnchor="50.0"
+                                    onAction="#dailyProductionDateChosen"
+                                    promptText="Ingen dato valgt"
+                                    showWeekNumbers="true" />
+
+                        <Label layoutY="23.0"
+                               AnchorPane.rightAnchor="50.0"
+                               prefWidth="174.0"
+                               text="Vælg dato" />
+
+                        <GridPane AnchorPane.leftAnchor="20.0"
+                                  AnchorPane.rightAnchor="20.0"
+                                  AnchorPane.bottomAnchor="120.0"
+                                  hgap="20.0">
+
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33.333333" />
+                                <ColumnConstraints percentWidth="33.333333" />
+                                <ColumnConstraints percentWidth="33.333334" />
+                            </columnConstraints>
+
+                            <children>
+
+                                <!-- Samlet produktion -->
+                                <VBox alignment="TOP_CENTER"
+                                      spacing="5.0"
+                                      GridPane.columnIndex="0">
+
+                                    <Label text="Samlet produktion">
+                                        <font>
+                                            <Font size="24.0" />
+                                        </font>
+                                    </Label>
+
+                                    <Label text="Dette label skal sættes til samlet produktion"
+                                           wrapText="true"
+                                           textAlignment="CENTER"
+                                           minHeight="50.0"
+                                           alignment="CENTER">
+                                        <font>
+                                            <Font size="18.0" />
+                                        </font>
+                                    </Label>
+
+                                    <Label text="kWh">
+                                        <font>
+                                            <Font size="18.0" />
+                                        </font>
+                                    </Label>
+
+                                </VBox>
+
+                                <!-- Gennemsnit -->
+                                <VBox alignment="TOP_CENTER"
+                                      spacing="5.0"
+                                      GridPane.columnIndex="1">
+
+                                    <Label text="Gennemsnit">
+                                        <font>
+                                            <Font size="24.0" />
+                                        </font>
+                                    </Label>
+
+                                    <Label fx:id="placeholderGennemsnitTime"
+                                           text="Dette label skal sættes til gennemsnit per time"
+                                           wrapText="true"
+                                           textAlignment="CENTER"
+                                           minHeight="50.0"
+                                           alignment="CENTER">
+                                        <font>
+                                            <Font size="18.0" />
+                                        </font>
+                                    </Label>
+
+                                    <Label text="kWh pr. time">
+                                        <font>
+                                            <Font size="18.0" />
+                                        </font>
+                                    </Label>
+
+                                </VBox>
+
+                                <!-- Højeste produktion -->
+                                <VBox alignment="TOP_CENTER"
+                                      spacing="5.0"
+                                      GridPane.columnIndex="2">
+
+                                    <Label text="Højeste produktion">
+                                        <font>
+                                            <Font size="24.0" />
+                                        </font>
+                                    </Label>
+
+                                    <Label text="Dette label skal sættes til højeste produktion i en time"
+                                           wrapText="true"
+                                           textAlignment="CENTER"
+                                           minHeight="50.0"
+                                           alignment="CENTER">
+                                        <font>
+                                            <Font size="18.0" />
+                                        </font>
+                                    </Label>
+
+                                    <Label text="kWh kl. (Den time det er højest)">
+                                        <font>
+                                            <Font size="18.0" />
+                                        </font>
+                                    </Label>
+
+                                </VBox>
+
+                            </children>
+                        </GridPane>
+
+                    </children>
+                </AnchorPane>
+            </content>
+        </Tab>
+
+        <Tab text="Månedlig produktion">
+            <content>
+                <AnchorPane prefHeight="180.0" prefWidth="200.0">
+                    <children>
+
+                        <ChoiceBox fx:id="monthSelector"
+                                   layoutX="14.0"
+                                   layoutY="53.0"
+                                   prefWidth="150.0" />
+
+                        <Label layoutX="14.0"
+                               layoutY="23.0"
+                               text="Vælg måned" />
+
+                        <ChoiceBox fx:id="yearSelector"
+                                   AnchorPane.rightAnchor="76.0"
+                                   layoutY="53.0"
+                                   prefWidth="150.0" />
+
+                        <Label AnchorPane.rightAnchor="76.0"
+                               prefWidth="150.0"
+                               layoutY="23.0"
+                               text="Vælg årstal" />
+
+                    </children>
+                </AnchorPane>
+            </content>
+        </Tab>
+    </tabs>
+</TabPane>
