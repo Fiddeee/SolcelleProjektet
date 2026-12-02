@@ -1,22 +1,24 @@
+package org.example.solcelleprojekt;
+
 import java.util.ArrayList;
 
 /**
  * Solar Sites can hold multiple energy readings.
  * 1..N
  *
- * Uses: EnergyReading.java
+ * Uses: org.example.solcelleprojekt.SolarData.java
  */
 public class SolarSite {
 
     private int siteId;
-    private ArrayList<EnergyReading> readings;
+    private ArrayList<SolarData> readings;
 
     public SolarSite(int siteId) {
         this.siteId = siteId;
         this.readings = new ArrayList<>();
     }
 
-    public void addReading(EnergyReading reading) {
+    public void addReading(SolarData reading) {
         readings.add(reading);
     }
 
@@ -24,7 +26,7 @@ public class SolarSite {
         return siteId;
     }
 
-    public ArrayList<EnergyReading> getReadings() {
+    public ArrayList<SolarData> getReadings() {
         return readings;
     }
 }

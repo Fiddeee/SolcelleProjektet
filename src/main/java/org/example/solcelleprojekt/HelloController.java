@@ -6,7 +6,9 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 
+import java.io.FileNotFoundException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class HelloController {
 
@@ -33,9 +35,15 @@ public class HelloController {
      * Everything in here will be initialized directly on program start.
      */
     @FXML
-    public void initialize() {
+    public void initialize() throws FileNotFoundException {
         initializeSelectors();
         dailyProductionDatePicker.setValue(LocalDate.now());
+        SolarDataReader solarDataReader = new SolarDataReader();
+
+        ArrayList<SolarData> data = new ArrayList<>();
+
+        data.addAll(solarDataReader.readData("data/solcelle1.csv"));
+
     }
     //TODO Hent S ID fra filen, og lav dette til valgmuligeder istedet
 
@@ -45,6 +53,8 @@ public class HelloController {
         dailyProductionSolarPanelSelector.setValue("Panel 1");
         monthSelector.getItems().addAll("Januar", "Februar", "Marts", "April", "Maj", "Juni", "Juli", "August", "September", "October", "November", "December");
         yearSelector.getItems().addAll("2020", "2021", "2022", "2023", "2024", "2025");
+
+
 
     }
 
