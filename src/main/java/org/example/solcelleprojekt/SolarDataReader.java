@@ -31,8 +31,7 @@ public class SolarDataReader {
                 // t adskiller kollonerne og -1 bevare tomme kollonner i slutning af linje
                 String[] data = line.split(",", -1);
             //hent værdier fra kolonner
-                LocalDateTime dateTime = LocalDateTime.parse(data[1]);
-                int solCelleID = Integer.parseInt(data[2]);
+                LocalDateTime dateTime = LocalDateTime.parse(data[1].replace(" ", ""));                int solCelleID = Integer.parseInt(data[2]);
                 double online = Double.parseDouble(data[4]);
 
                 SolarData value = new SolarData(solCelleID,
