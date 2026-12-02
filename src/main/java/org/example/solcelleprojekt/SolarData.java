@@ -1,5 +1,8 @@
+package org.example.solcelleprojekt;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 
 public class SolarData {
     //solcelle id
@@ -32,5 +35,7 @@ public class SolarData {
     public double getOnline() {
         return online;
     }
+
+
 
 }
