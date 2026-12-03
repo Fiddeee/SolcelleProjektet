@@ -5,99 +5,100 @@ import java.time.YearMonth;
 import java.util.ArrayList;
 
 /**
- * EnergyCalculator håndterer beregninger af energiproduktionen fra solcelleanlæggene.
+ * EnergyCalculator handles calculations of energy production from the solar panel sites
  *
- * Klassen kan filtrere energimålinger efter site og dato
- * samt beregne den samlede energiproduktion time for time,
- * for en dag eller for en måned.
+ * The class can filter energy measurements by site and date,
+ * as well as calculate the total energy production hour by hour,
+ * for a day or for a month
  *
- * Klassen anvender SolarData til at hente oplysninger om solcelleanlæggenes energiproduktion.
+ * The class uses SolarData to retrieve information about the energy production
+ * of the solar panel sites
  */
 
 
 public class EnergyCalculator {
-    // Henter alle energimålinger for et bestemt site på en bestemt dato
+    // Retrieves all energy measurements for a specific site on a specific date
     public ArrayList<SolarData> getHourlyProduction(ArrayList<SolarData> solarData, int siteId, LocalDate solCelleDate){
 
-        // Opretter en liste til at gemme de målinger, der matcher det valgte site og dato
+        // Creates a list to store the measurements matching the selected site and date
         ArrayList<SolarData> hourlyData = new ArrayList<>();
 
-        // Gennemgår alle energimålinger i den modtagne liste
+        // Goes through all energy measurements in the provided list
         for (SolarData data : solarData){
-            // Kontrollerer om målingerne tilhører det valgte site og dato
+            // Checks whether the measurements belong to the selected site and date
             if (data.getscID()==siteId && data.getSolCelleDate().equals(solCelleDate)){
-                // Tilføjer målingen til listen, hvis den opfylder betingelserne
+                // Adds the measurement to the list if it meets the conditions
                 hourlyData.add(data);
             }
         }
-        // Returnerer listen med alle målinger for det valgte site og dato
+        // Returns the list containing all measurements for the selected site and date
         return hourlyData;
     }
 
 
-    // Beregner den samlede energiproduktion for et bestemt site på en bestemt time
+    // Calculates the total energy production for a specific site during a specific hour
     public double calculateHourlyProduction(
             ArrayList<SolarData> solarData,
             int siteId,
             LocalDate solCelleDate, int hour){
 
-        // Variabel til at gemme den samlede energiproduktion for den valgte time
+        // Variable to store the total energy production for the selected hour
         double hourlyProduction = 0;
 
-        //Henter alle målinger fra den valgte site og dato
+        // Retrieves all measurements for the selected site and date
         ArrayList<SolarData> hourlyData = getHourlyProduction(solarData,siteId,solCelleDate);
 
-        // Gennemgår målingerne og finder dem, der tilhører den valgte time
+        // Goes through the measurements and finds those belonging to the selected hour
         for (SolarData data : hourlyData){
-            // Kontrollerer om målingens klokkeslæt svarer til den valgte time
+            // Checks whether the measurement's time matches the selected hour
             if (data.getSolCelleTime().getHour() == hour){
-                // Lægger målingens energiproduktion til den samlede timeproduktion
+                // Adds the measurement's energy production to the total hourly production
                 hourlyProduction = hourlyProduction + data.getOnline();
             }
         }
 
-        // Returnerer den samlede energiproduktion for den valgte time
+        // Returns the total energy production for the selected hour
         return hourlyProduction;
     }
 
-    // Beregner den samlede energiproduktion for et bestemt site på en bestemt dag
+    // Calculates the total energy production for a specific site on a specific day
     public double calculateDailyProduction(ArrayList<SolarData> solarData, int siteId, LocalDate solCelleDate) {
 
-        // Variabel til at gemme den samlede dagsproduktion
+        // Variable to store the total daily production
         double dailyProduction = 0;
 
-        // Henter alle målinger for det valgte site og dato
+        // Retrieves all measurements for the selected site and date
         ArrayList<SolarData> hourlyData = getHourlyProduction(solarData, siteId,solCelleDate);
 
-        // Gennemgår alle målinger og lægger produktionen sammen
+        // Goes through all measurements and adds the energy production together
         for (SolarData data : hourlyData) {
             dailyProduction = dailyProduction + data.getOnline();
         }
 
-        // Returnerer den samlede produktion for dagen
+        // Returns the total energy production for the day
         return dailyProduction;
 
 
     }
 
-    //Beregner den samlede energiproduktion for et bestemt site i en bestemt måned.
+    // Calculates the total energy production for a specific site during a specific month
     public double calculateMonthlyProduction(ArrayList<SolarData> solarData, int siteId, YearMonth month){
 
-        // Variabel til at gemme den samlede månedsproduktion
+        // Variable to store the total monthly production
         double monthlyProduction = 0;
 
-        // Gennemgår alle energimålinger
+        // Goes through all energy measurements
         for (SolarData data : solarData) {
 
-            // Kontrollerer om målingen tilhører det valgte site og måned
+            // Checks whether the measurement belongs to the selected site and month
             if (data.getscID() == siteId && YearMonth.from(data.getSolCelleDate()).equals(month)) {
 
-                // Lægger målingens produktion til den samlede månedsproduktion
+                // Adds the measurement's production to the total monthly production
                 monthlyProduction = monthlyProduction + data.getOnline();
 
             }
         }
-        // Returnerer den samlede produktion for måneden
+        // Returns the total energy production for the month
         return monthlyProduction;
     }
 }
