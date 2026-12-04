@@ -16,6 +16,11 @@ public class SolarDataReader {
             throws FileNotFoundException {
         ArrayList<SolarData> solarData = new ArrayList<>();
 
+        File file = new File(fileName);
+
+        System.out.println("filplacering: " + file.getAbsolutePath());
+        System.out.println("filstørelse:" + file.length()+"bytes");
+
         try (Scanner input = new Scanner(new File(fileName))) {
             //springer kollonne overskrifterne over
             if (input.hasNextLine()) {
