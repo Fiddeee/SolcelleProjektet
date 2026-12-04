@@ -2,16 +2,28 @@ package org.example.solcelleprojekt;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
+
+/**
+ * Represents a single measurement of energy production from a solar panel
+ *
+ * The class stores information about the solar panel ID, date, time and
+ * energy production.
+ *
+ * The data objects are later used to filter and calculate energy production
+ * for specific dates, times and solar panels
+ */
 
 public class SolarData {
-    //solcelle id
+    // Solar panel ID
     public final int scID;
-    //dato for produktion
+
+    // Date of production
     public final LocalDate solCelleDate;
-    //Tidspunkt af produktion
+
+    // Time of production
     public final LocalTime solCelleTime;
-    //Energi produktion i kWh
+
+    // Energy production in kWh
     public final double online;
 
     public SolarData (int solCelleID,
@@ -21,8 +33,9 @@ public class SolarData {
         this.scID = solCelleID;
         this.solCelleDate = solCelleDate;
         this.solCelleTime = solCelleTime;
-    this.online = online;
+        this.online = online;
     }
+
     public int getscID() {
         return scID;
     }
@@ -35,7 +48,5 @@ public class SolarData {
     public double getOnline() {
         return online;
     }
-
-
 
 }

@@ -3,8 +3,9 @@ package org.example.solcelleprojekt;
 import java.util.ArrayList;
 
 /**
- * Solar Sites can hold multiple energy readings.
- * 1..N
+ * Solar sites can hold multiple energy readings
+ *
+ * Each site is identified by a site ID and can contain multiple SolarData objects (1..N)
  *
  * Uses: org.example.solcelleprojekt.SolarData.java
  */
