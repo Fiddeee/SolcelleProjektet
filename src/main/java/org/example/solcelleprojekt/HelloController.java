@@ -1,12 +1,16 @@
 package org.example.solcelleprojekt;
 
 import javafx.fxml.FXML;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.XYChart;
+import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 
 import java.io.FileNotFoundException;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.ArrayList;
 
 /**
@@ -19,6 +23,14 @@ import java.util.ArrayList;
 public class HelloController {
 
     private SolarSiteManager solarSiteManager = new SolarSiteManager();
+    private EnergyCalculator energyCalculator = new EnergyCalculator();
+    ArrayList<SolarData> data = new ArrayList<>();
+
+    @FXML
+    private BarChart<String, Number> dailyProductionChart;
+
+    @FXML
+    private BarChart<String, Number> monthlyProductionChart;
 
     /*
     Indeholder alle registreringer fra CSV-filen.
@@ -39,10 +51,14 @@ public class HelloController {
     @FXML
     private Label placeholderTotalProduktion;
 
-    private DateSelector dateSelector = new DateSelector();
+    @FXML
+    DateSelector dateSelector = new DateSelector();
 
     @FXML
     private DatePicker dailyProductionDatePicker;
+
+    @FXML
+    private Button show;
 
     /**
      * Initializes the user interface when the program starts.
@@ -52,6 +68,8 @@ public class HelloController {
      */
     @FXML
     public void initialize() throws FileNotFoundException {
+        dailyProductionChart.setAnimated(false);
+        monthlyProductionChart.setAnimated(false);
 
         // Opretter et objekt til indlæsning af CSV-filen.
         SolarDataReader solarDataReader = new SolarDataReader();
@@ -121,6 +139,68 @@ public class HelloController {
         if (selectedDate == null) {
             return;
         }
+
+    @FXML
+    protected void onShowButtonClick(){
+        updateDailyProductionChart();
+    }
+
+    protected void updateDailyProductionChart(){
+        dailyProductionChart.getData().clear();
+
+        if (dailyProductionSolarPanelSelector.getValue() == null ||
+                dailyProductionDatePicker.getValue() == null){
+            return;
+        }
+
+        int siteId = Integer.parseInt(dailyProductionSolarPanelSelector.getValue());
+
+        LocalDate selectedDate = dailyProductionDatePicker.getValue();
+
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        series.setName("Produktion");
+
+        for (int hour = 0; hour < 24; hour++){
+            double production = energyCalculator.calculateHourlyProduction(
+                    data, siteId, selectedDate, hour);
+
+            series.getData().add(new XYChart.Data<>(hour + ":00", production));
+
+        }
+
+        dailyProductionChart.getData().add(series);
+    }
+
+    @FXML
+    protected void onShowMonthlyProductionClick(){
+        updateMonthlyProductionChart();
+    }
+
+    protected void updateMonthlyProductionChart(){
+        monthlyProductionChart.getData().clear();
+
+        if (monthSelector.getValue() == null || yearSelector.getValue() == null){
+            return;
+        }
+
+        int month = monthSelector.getSelectionModel().getSelectedIndex()+1;
+        int year = Integer.parseInt(yearSelector.getValue());
+
+        YearMonth selectedMonth = YearMonth.of(year, month);
+
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        series.setName("Samlet produktion (kWh)");
+
+        for (SolarSite site : solarSiteManager.getSolarSites()){
+            double production = energyCalculator.calculateMonthlyProduction(
+                    data, site.getSiteId(), selectedMonth);
+
+            series.getData().add(new XYChart.Data<>(String.valueOf(site.getSiteId()),production));
+
+        }
+        monthlyProductionChart.getData().add(series);
+    }
+
 
         // Gemmer den valgte dato i DateSelector.
         dateSelector.setFilteredDate(selectedDate);
