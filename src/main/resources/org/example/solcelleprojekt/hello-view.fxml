@@ -5,6 +5,9 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
 <TabPane prefHeight="1080.0" prefWidth="1440.0"
          tabClosingPolicy="UNAVAILABLE"
          xmlns="http://javafx.com/javafx/17.0.12"
@@ -17,14 +20,32 @@
                 <AnchorPane prefHeight="810.0" prefWidth="1440.0">
                     <children>
 
-                        <ChoiceBox fx:id="dailyProductionSolarPanelSelector"
-                                   layoutY="53.0"
-                                   prefWidth="150.0"
-                                   AnchorPane.leftAnchor="14.0" />
-
                         <Label layoutY="23.0"
                                AnchorPane.leftAnchor="14.0"
                                text="Vælg Solpanel" />
+
+                        <ChoiceBox fx:id="dailyProductionSolarPanelSelector"
+                                   layoutX="14.0"
+                                   layoutY="53.0"
+                                   prefWidth="150.0"/>
+
+                        <BarChart fx:id="dailyProductionChart"
+                                  layoutX="250.0"
+                                  layoutY="120.0"
+                                  prefWidth="850.0"
+                                  prefHeight="350.0"
+                                  maxWidth="850.0"
+                                  maxHeight="450.0">
+                            <xAxis>
+                                <CategoryAxis label="Tidspunkt"/>
+                            </xAxis>
+
+                            <yAxis>
+                                <NumberAxis label="Produktion(kWh)"/>
+                            </yAxis>
+
+                        </BarChart>
+
 
                         <DatePicker fx:id="dailyProductionDatePicker"
                                     layoutY="53.0"
@@ -32,6 +53,12 @@
                                     onAction="#dailyProductionDateChosen"
                                     promptText="Ingen dato valgt"
                                     showWeekNumbers="true" />
+
+                        <Button fx:id="show"
+                                text="Vis diagram"
+                                onAction="#onShowButtonClick"
+                                layoutY="85.0"
+                                AnchorPane.rightAnchor="50.0"/>
 
                         <Label layoutY="23.0"
                                AnchorPane.rightAnchor="50.0"
@@ -170,6 +197,24 @@
                                prefWidth="150.0"
                                layoutY="23.0"
                                text="Vælg årstal" />
+
+                        <Button text="Vis produktion"
+                                layoutX="14.0"
+                                layoutY="90.0"
+                                onAction="#onShowMonthlyProductionClick" />
+
+                        <BarChart fx:id="monthlyProductionChart"
+                                  layoutX="150.0"
+                                  layoutY="110.0"
+                                  prefWidth="900.0"
+                                  prefHeight="500.0">
+                            <xAxis>
+                                <CategoryAxis label="Site ID"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Produktion (kWh)"/>
+                            </yAxis>
+                        </BarChart>
 
                     </children>
                 </AnchorPane>

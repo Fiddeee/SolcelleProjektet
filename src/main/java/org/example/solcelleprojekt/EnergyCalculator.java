@@ -1,11 +1,11 @@
-import org.example.solcelleprojekt.SolarData;
+package org.example.solcelleprojekt;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
 
 /**
- * EnergyCalculator handles calculations of energy production from the solar panel sites
+ * org.example.solcelleprojekt.EnergyCalculator handles calculations of energy production from the solar panel sites
  *
  * The class can filter energy measurements by site and date,
  * as well as calculate the total energy production hour by hour,
@@ -31,6 +31,7 @@ public class EnergyCalculator {
                 hourlyData.add(data);
             }
         }
+
         // Returns the list containing all measurements for the selected site and date
         return hourlyData;
     }

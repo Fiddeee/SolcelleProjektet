@@ -36,7 +36,6 @@ public class SolarDataReader {
                 }
                 // Separates the columns, and -1 preserves empty columns at the end of a line
                 String[] data = line.split(",", -1);
-
                 // Extracts the values from the dataset needed to create a SolarData object
                 // The timestamp is split into a date and a time for use when filtering the data
                 LocalDateTime dateTime = LocalDateTime.parse(data[1].replace(" ", ""));
