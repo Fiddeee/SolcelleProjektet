@@ -1,18 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.*?>
+<?import javafx.scene.chart.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<?import javafx.scene.chart.BarChart?>
-<?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.NumberAxis?>
-<TabPane prefHeight="1080.0" prefWidth="1440.0"
-         tabClosingPolicy="UNAVAILABLE"
-         xmlns="http://javafx.com/javafx/17.0.12"
-         xmlns:fx="http://javafx.com/fxml/1"
-         fx:controller="org.example.solcelleprojekt.HelloController">
+<TabPane prefHeight="1080.0" prefWidth="1440.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.solcelleprojekt.HelloController">
 
     <tabs>
         <Tab text="Daglig produktion">
@@ -20,55 +13,27 @@
                 <AnchorPane prefHeight="810.0" prefWidth="1440.0">
                     <children>
 
-                        <Label layoutY="23.0"
-                               AnchorPane.leftAnchor="14.0"
-                               text="Vælg Solpanel" />
+                        <Label layoutY="23.0" text="Vælg Solpanel" AnchorPane.leftAnchor="14.0" />
 
-                        <ChoiceBox fx:id="dailyProductionSolarPanelSelector"
-                                   layoutX="14.0"
-                                   layoutY="53.0"
-                                   prefWidth="150.0"/>
+                        <ChoiceBox fx:id="dailyProductionSolarPanelSelector" layoutX="14.0" layoutY="53.0" prefWidth="150.0" />
 
-                        <BarChart fx:id="dailyProductionChart"
-                                  layoutX="250.0"
-                                  layoutY="120.0"
-                                  prefWidth="850.0"
-                                  prefHeight="350.0"
-                                  maxWidth="850.0"
-                                  maxHeight="450.0">
+                        <BarChart fx:id="dailyProductionChart" layoutX="250.0" layoutY="120.0" maxHeight="450.0" maxWidth="850.0" prefHeight="350.0" prefWidth="850.0">
                             <xAxis>
-                                <CategoryAxis label="Tidspunkt"/>
+                                <CategoryAxis label="Tidspunkt" />
                             </xAxis>
 
                             <yAxis>
-                                <NumberAxis label="Produktion(kWh)"/>
+                                <NumberAxis label="Produktion(kWh)" />
                             </yAxis>
 
                         </BarChart>
 
 
-                        <DatePicker fx:id="dailyProductionDatePicker"
-                                    layoutY="53.0"
-                                    AnchorPane.rightAnchor="50.0"
-                                    onAction="#dailyProductionDateChosen"
-                                    promptText="Ingen dato valgt"
-                                    showWeekNumbers="true" />
+                        <DatePicker fx:id="dailyProductionDatePicker" layoutY="53.0" onAction="#dailyProductionDateChosen" promptText="Ingen dato valgt" showWeekNumbers="true" AnchorPane.rightAnchor="50.0" />
 
-                        <Button fx:id="show"
-                                text="Vis diagram"
-                                onAction="#onShowButtonClick"
-                                layoutY="85.0"
-                                AnchorPane.rightAnchor="50.0"/>
+                        <Label layoutY="23.0" prefWidth="174.0" text="Vælg dato" AnchorPane.rightAnchor="50.0" />
 
-                        <Label layoutY="23.0"
-                               AnchorPane.rightAnchor="50.0"
-                               prefWidth="174.0"
-                               text="Vælg dato" />
-
-                        <GridPane AnchorPane.leftAnchor="20.0"
-                                  AnchorPane.rightAnchor="20.0"
-                                  AnchorPane.bottomAnchor="120.0"
-                                  hgap="20.0">
+                        <GridPane hgap="20.0" AnchorPane.bottomAnchor="120.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0">
 
                             <columnConstraints>
                                 <ColumnConstraints percentWidth="33.333333" />
@@ -79,9 +44,7 @@
                             <children>
 
                                 <!-- Samlet produktion -->
-                                <VBox alignment="TOP_CENTER"
-                                      spacing="5.0"
-                                      GridPane.columnIndex="0">
+                                <VBox alignment="TOP_CENTER" spacing="5.0" GridPane.columnIndex="0">
 
                                     <Label text="Samlet produktion">
                                         <font>
@@ -89,11 +52,7 @@
                                         </font>
                                     </Label>
 
-                                    <Label text="Dette label skal sættes til samlet produktion"
-                                           wrapText="true"
-                                           textAlignment="CENTER"
-                                           minHeight="50.0"
-                                           alignment="CENTER">
+                                    <Label alignment="CENTER" minHeight="50.0" text="Dette label skal sættes til samlet produktion" textAlignment="CENTER" wrapText="true">
                                         <font>
                                             <Font size="18.0" />
                                         </font>
@@ -108,9 +67,7 @@
                                 </VBox>
 
                                 <!-- Gennemsnit -->
-                                <VBox alignment="TOP_CENTER"
-                                      spacing="5.0"
-                                      GridPane.columnIndex="1">
+                                <VBox alignment="TOP_CENTER" spacing="5.0" GridPane.columnIndex="1">
 
                                     <Label text="Gennemsnit">
                                         <font>
@@ -118,12 +75,7 @@
                                         </font>
                                     </Label>
 
-                                    <Label fx:id="placeholderGennemsnitTime"
-                                           text="Dette label skal sættes til gennemsnit per time"
-                                           wrapText="true"
-                                           textAlignment="CENTER"
-                                           minHeight="50.0"
-                                           alignment="CENTER">
+                                    <Label fx:id="placeholderGennemsnitTime" alignment="CENTER" minHeight="50.0" text="Dette label skal sættes til gennemsnit per time" textAlignment="CENTER" wrapText="true">
                                         <font>
                                             <Font size="18.0" />
                                         </font>
@@ -138,9 +90,7 @@
                                 </VBox>
 
                                 <!-- Højeste produktion -->
-                                <VBox alignment="TOP_CENTER"
-                                      spacing="5.0"
-                                      GridPane.columnIndex="2">
+                                <VBox alignment="TOP_CENTER" spacing="5.0" GridPane.columnIndex="2">
 
                                     <Label text="Højeste produktion">
                                         <font>
@@ -148,11 +98,7 @@
                                         </font>
                                     </Label>
 
-                                    <Label text="Dette label skal sættes til højeste produktion i en time"
-                                           wrapText="true"
-                                           textAlignment="CENTER"
-                                           minHeight="50.0"
-                                           alignment="CENTER">
+                                    <Label alignment="CENTER" minHeight="50.0" text="Dette label skal sættes til højeste produktion i en time" textAlignment="CENTER" wrapText="true">
                                         <font>
                                             <Font size="18.0" />
                                         </font>
@@ -167,6 +113,9 @@
                                 </VBox>
 
                             </children>
+                     <rowConstraints>
+                        <RowConstraints />
+                     </rowConstraints>
                         </GridPane>
 
                     </children>
@@ -179,40 +128,20 @@
                 <AnchorPane prefHeight="180.0" prefWidth="200.0">
                     <children>
 
-                        <ChoiceBox fx:id="monthSelector"
-                                   layoutX="14.0"
-                                   layoutY="53.0"
-                                   prefWidth="150.0" />
+                        <ChoiceBox fx:id="monthSelector" layoutX="14.0" layoutY="53.0" prefWidth="150.0" />
 
-                        <Label layoutX="14.0"
-                               layoutY="23.0"
-                               text="Vælg måned" />
+                        <Label layoutX="14.0" layoutY="23.0" text="Vælg måned" />
 
-                        <ChoiceBox fx:id="yearSelector"
-                                   AnchorPane.rightAnchor="76.0"
-                                   layoutY="53.0"
-                                   prefWidth="150.0" />
+                        <ChoiceBox fx:id="yearSelector" layoutY="53.0" prefWidth="150.0" AnchorPane.rightAnchor="76.0" />
 
-                        <Label AnchorPane.rightAnchor="76.0"
-                               prefWidth="150.0"
-                               layoutY="23.0"
-                               text="Vælg årstal" />
+                        <Label layoutY="23.0" prefWidth="150.0" text="Vælg årstal" AnchorPane.rightAnchor="76.0" />
 
-                        <Button text="Vis produktion"
-                                layoutX="14.0"
-                                layoutY="90.0"
-                                onAction="#onShowMonthlyProductionClick" />
-
-                        <BarChart fx:id="monthlyProductionChart"
-                                  layoutX="150.0"
-                                  layoutY="110.0"
-                                  prefWidth="900.0"
-                                  prefHeight="500.0">
+                        <BarChart fx:id="monthlyProductionChart" layoutX="150.0" layoutY="110.0" prefHeight="500.0" prefWidth="900.0">
                             <xAxis>
-                                <CategoryAxis label="Site ID"/>
+                                <CategoryAxis label="Site ID" />
                             </xAxis>
                             <yAxis>
-                                <NumberAxis label="Produktion (kWh)"/>
+                                <NumberAxis label="Produktion (kWh)" />
                             </yAxis>
                         </BarChart>
 

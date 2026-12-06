@@ -1,5 +1,6 @@
 package org.example.solcelleprojekt;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class SolarSiteManager {
@@ -31,6 +32,9 @@ public class SolarSiteManager {
     }
 
     public ArrayList<SolarSite> getSolarSites() {
+
         return solarSites;
     }
+
+
 }

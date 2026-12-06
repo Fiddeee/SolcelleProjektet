@@ -36,6 +36,25 @@ public class EnergyCalculator {
         return hourlyData;
     }
 
+    public double calculateAllHourlyProduction(
+            ArrayList<SolarData> solarData,
+            LocalDate selectedDate,
+            int hour) {
+
+        double hourlyProduction = 0;
+
+        for (SolarData data : solarData) {
+
+            if (data.getSolCelleDate().equals(selectedDate) &&
+                    data.getSolCelleTime().getHour() == hour) {
+
+                hourlyProduction += data.getOnline();
+            }
+        }
+
+        return hourlyProduction;
+    }
+
 
     // Calculates the total energy production for a specific site during a specific hour
     public double calculateHourlyProduction(
