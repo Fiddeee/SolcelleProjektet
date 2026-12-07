@@ -1,54 +1,113 @@
+
 package org.example.solcelleprojekt;
 
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.ArrayList;
 
 /**
- * Solar sites can hold multiple energy readings
- *
- * Each site is identified by a site ID and can contain multiple SolarData objects (1..N)
- *
- * Uses: org.example.solcelleprojekt.SolarData.java
+ * Represents an individual solar panel site.
+ * Each site contains its own energy measurements
+ * and calculates its hourly, daily and monthly production.
  */
 public class SolarSite {
 
-    private int siteId;
-    private ArrayList<SolarData> readings;
+    private final int siteId;
+    private final ArrayList<SolarData> readings;
 
     public SolarSite(int siteId) {
         this.siteId = siteId;
         this.readings = new ArrayList<>();
     }
 
-    public void addReading(SolarData reading) {
-        readings.add(reading);
-    }
-
     public int getSiteId() {
         return siteId;
     }
 
-    public ArrayList<SolarData> getReadings() {
-        return readings;
+    public void addReading(SolarData reading) {
+        if (reading.getscID() != siteId) {
+            throw new IllegalArgumentException(
+                    "Reading belongs to another solar site");
+        }
+
+        readings.add(reading);
     }
 
-    /**
-     * Iterates through solar data readings and compare to the wanted time.
-     * Used for filtering data in Barcharts from controller.
-     *
-     * @param solCelleDate represents the date from where the reading has happend.
-     * @return returns ArrayList filteredDates, with the readings occurred on the selected date. If list is empty, returns an empty list, and will be handled in the controller.
-     */
-    public ArrayList<SolarData> filterDates(LocalDate solCelleDate) {
+    public ArrayList<SolarData> getReadings() {
+        return new ArrayList<>(readings);
+    }
+
+    // Returns all readings for the selected date.
+    public ArrayList<SolarData> filterDates(LocalDate date) {
 
         ArrayList<SolarData> filteredDates = new ArrayList<>();
 
         for (SolarData reading : readings) {
-            if (reading.solCelleDate.compareTo(solCelleDate) == 0) {
+            if (reading.getSolCelleDate().equals(date)) {
                 filteredDates.add(reading);
             }
         }
+
         return filteredDates;
     }
 
+    // Calculates production for a specific hour.
+    public double calculateHourlyProduction(
+            LocalDate date, int hour) {
+
+        double production = 0;
+
+        for (SolarData reading : readings) {
+            if (reading.getSolCelleDate().equals(date)
+                    && reading.getSolCelleTime().getHour() == hour) {
+
+                production += reading.getOnline();
+            }
+        }
+
+        return production/1000;
+    }
+
+    // Calculates total production for a specific day.
+    public double calculateDailyProduction(LocalDate date) {
+
+        double production = 0;
+
+        for (SolarData reading : readings) {
+            if (reading.getSolCelleDate().equals(date)) {
+                production += reading.getOnline();
+            }
+        }
+
+        return production/1000;
+    }
+
+    // Calculates total production for a specific month.
+    public double calculateMonthlyProduction(YearMonth month) {
+
+        double production = 0;
+
+        for (SolarData reading : readings) {
+            if (YearMonth.from(reading.getSolCelleDate())
+                    .equals(month)) {
+
+                production += reading.getOnline();
+            }
+        }
+
+        return production/1000;
+    }
+
+    // Checks whether the site has readings on a given date.
+    public boolean hasReadingsOnDate(LocalDate date) {
+
+        for (SolarData reading : readings) {
+
+            if (reading.getSolCelleDate().equals(date)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
