@@ -74,7 +74,7 @@ public class HelloController {
         SolarDataReader solarDataReader = new SolarDataReader();
 
         // Indlæser alle registreringer én gang ved programmets opstart.
-        data.addAll(solarDataReader.readData("Data/solcelle1.csv"));
+        data.addAll(solarDataReader.readData("Data/solcelle2.csv"));
 
         // Fordeler registreringerne på de forskellige solcelleanlæg.
         solarSiteManager.createSites(data);
