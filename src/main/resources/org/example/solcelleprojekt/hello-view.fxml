@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<TabPane prefHeight="1080.0" prefWidth="1440.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.solcelleprojekt.HelloController">
+<TabPane prefHeight="1080.0" prefWidth="1440.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.solcelleprojekt.controller.MainController">
 
     <tabs>
         <Tab text="Daglig produktion">
@@ -29,7 +29,7 @@
                         </BarChart>
 
 
-                        <DatePicker fx:id="dailyProductionDatePicker" layoutY="53.0" onAction="#dailyProductionDateChosen" promptText="Ingen dato valgt" showWeekNumbers="true" AnchorPane.rightAnchor="50.0" />
+                        <DatePicker fx:id="dailyProductionDatePicker" layoutY="53.0" promptText="Ingen dato valgt" showWeekNumbers="true" AnchorPane.rightAnchor="50.0" />
 
                         <Label layoutY="23.0" prefWidth="174.0" text="Vælg dato" AnchorPane.rightAnchor="50.0" />
 
@@ -44,69 +44,69 @@
                             <children>
 
                                 <!-- Samlet produktion -->
-                                <VBox alignment="TOP_CENTER" spacing="5.0" GridPane.columnIndex="0">
+                                <VBox alignment="TOP_CENTER" spacing="5.0" style="-fx-background-color: white;; -fx-background-radius: 8;; -fx-border-color: #dddddd;; -fx-border-radius: 8;; -fx-padding: 20;;" GridPane.columnIndex="0">
 
-                                    <Label text="Samlet produktion">
-                                        <font>
-                                            <Font size="24.0" />
-                                        </font>
-                                    </Label>
-
-                                    <Label alignment="CENTER" minHeight="50.0" text="Dette label skal sættes til samlet produktion" textAlignment="CENTER" wrapText="true">
+                                    <Label style="-fx-font-size: 18px;;" text="Samlet produktion">
                                         <font>
                                             <Font size="18.0" />
                                         </font>
                                     </Label>
 
-                                    <Label text="kWh">
+                                    <Label fx:id="placeholderTotalProduktion" alignment="CENTER" minHeight="50.0" style="-fx-font-weight: bold; -fx-text-fill: #e65c28; -fx-font-size: 32px;;" text="Placeholder: Samlet prod" textAlignment="CENTER" wrapText="true">
                                         <font>
-                                            <Font size="18.0" />
+                                            <Font size="32.0" />
+                                        </font>
+                                    </Label>
+
+                                    <Label style="-fx-font-size: 14px;;" text="kWh">
+                                        <font>
+                                            <Font size="14.0" />
                                         </font>
                                     </Label>
 
                                 </VBox>
 
                                 <!-- Gennemsnit -->
-                                <VBox alignment="TOP_CENTER" spacing="5.0" GridPane.columnIndex="1">
+                                <VBox alignment="TOP_CENTER" spacing="5.0" style="-fx-background-color: white;; -fx-background-radius: 8;; -fx-border-color: #dddddd;; -fx-border-radius: 8;; -fx-padding: 20;;" GridPane.columnIndex="1">
 
-                                    <Label text="Gennemsnit">
-                                        <font>
-                                            <Font size="24.0" />
-                                        </font>
-                                    </Label>
-
-                                    <Label fx:id="placeholderGennemsnitTime" alignment="CENTER" minHeight="50.0" text="Dette label skal sættes til gennemsnit per time" textAlignment="CENTER" wrapText="true">
+                                    <Label style="-fx-font-size: 18px;;" text="Gennemsnit">
                                         <font>
                                             <Font size="18.0" />
                                         </font>
                                     </Label>
 
-                                    <Label text="kWh pr. time">
+                                    <Label fx:id="placeholderGennemsnitTime" alignment="CENTER" minHeight="50.0" style="-fx-font-weight: bold; -fx-font-size: 32px;; -fx-text-fill: #e65c28;" text="Placeholder: Gennemsnit pr time" textAlignment="CENTER" wrapText="true">
                                         <font>
-                                            <Font size="18.0" />
+                                            <Font size="32.0" />
+                                        </font>
+                                    </Label>
+
+                                    <Label style="-fx-font-size: 14px;;" text="kWh pr. time">
+                                        <font>
+                                            <Font size="14.0" />
                                         </font>
                                     </Label>
 
                                 </VBox>
 
                                 <!-- Højeste produktion -->
-                                <VBox alignment="TOP_CENTER" spacing="5.0" GridPane.columnIndex="2">
+                                <VBox alignment="TOP_CENTER" spacing="5.0" style="-fx-background-color: white;; -fx-background-radius: 8;; -fx-border-color: #dddddd;; -fx-border-radius: 8;; -fx-padding: 20;;" GridPane.columnIndex="2">
 
-                                    <Label text="Højeste produktion">
-                                        <font>
-                                            <Font size="24.0" />
-                                        </font>
-                                    </Label>
-
-                                    <Label alignment="CENTER" minHeight="50.0" text="Dette label skal sættes til højeste produktion i en time" textAlignment="CENTER" wrapText="true">
+                                    <Label style="-fx-font-size: 18px;;" text="Højeste produktion">
                                         <font>
                                             <Font size="18.0" />
                                         </font>
                                     </Label>
 
-                                    <Label text="kWh kl. (Den time det er højest)">
+                                    <Label fx:id="placeholderHoejstprod" alignment="CENTER" minHeight="50.0" style="-fx-font-weight: bold; -fx-text-fill: #e65c28; -fx-font-size: 32px;;" text="Placeholder: Højest prod i timen" textAlignment="CENTER" wrapText="true">
                                         <font>
-                                            <Font size="18.0" />
+                                            <Font size="32.0" />
+                                        </font>
+                                    </Label>
+
+                                    <Label fx:id="placeholderHoejstprodTime" style="-fx-font-size: 14px;;" text="kWh kl. (Den time det er højest)">
+                                        <font>
+                                            <Font size="14.0" />
                                         </font>
                                     </Label>
 
