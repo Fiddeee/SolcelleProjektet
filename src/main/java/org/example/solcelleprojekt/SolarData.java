@@ -24,7 +24,7 @@ public class SolarData {
     public final LocalTime solCelleTime;
 
     // Energy production in kWh
-    public final double online;
+    public double online;
 
     public SolarData (int solCelleID,
                       LocalDate solCelleDate,
