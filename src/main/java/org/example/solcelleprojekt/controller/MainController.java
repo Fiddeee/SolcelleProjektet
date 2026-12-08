@@ -1,4 +1,3 @@
-
 package org.example.solcelleprojekt.controller;
 
 import javafx.fxml.FXML;
@@ -12,6 +11,15 @@ import org.example.solcelleprojekt.SolarSiteManager;
 
 import java.io.FileNotFoundException;
 
+/**
+ * The main controller for hello-view.fxml.
+ *
+ * Loads the solar panel data and initializes the controllers
+ * for the daily and monthly production tabs.
+ *
+ * @see DailyProductionController
+ * @see MonthlyProductionController
+ */
 public class MainController {
 
     private final SolarSiteManager solarSiteManager =
@@ -54,6 +62,12 @@ public class MainController {
     @FXML
     private ChoiceBox<String> yearSelector;
 
+    /**
+     * Initializes the controllers after the FXML file has been loaded.
+     * Both controllers use the same SolarSiteManager.
+     *
+     * @throws FileNotFoundException if the data file cannot be found
+     */
     @FXML
     public void initialize() throws FileNotFoundException {
 
@@ -81,6 +95,12 @@ public class MainController {
         monthlyController.initialize();
     }
 
+    /**
+     * Loads the measurements from the CSV file and creates
+     * the solar sites used by both controllers.
+     *
+     * @throws FileNotFoundException if the data file cannot be found
+     */
     private void loadSolarData() throws FileNotFoundException {
 
         SolarDataReader solarDataReader = new SolarDataReader();

@@ -1,4 +1,3 @@
-
 package org.example.solcelleprojekt.controller;
 
 import javafx.scene.chart.BarChart;
@@ -13,6 +12,12 @@ import org.example.solcelleprojekt.SolarSiteManager;
 import java.time.LocalDate;
 import java.util.Locale;
 
+/**
+ * Handles the daily production tab.
+ *
+ * Updates the chart and statistics based on the selected
+ * date and solar panel.
+ */
 public class DailyProductionController {
 
     private final SolarSiteManager solarSiteManager;
@@ -26,8 +31,22 @@ public class DailyProductionController {
     private final Label placeholderHoejstprod;
     private final Label placeholderHoejstprodTime;
 
+    // Prevents chart updates while the selector is being updated
     private boolean updatingSelector;
 
+    /**
+     * Creates the controller using the data and UI elements
+     * passed from the MainController.
+     *
+     * @param solarSiteManager the manager containing the solar sites
+     * @param dailyProductionChart the chart for hourly production
+     * @param dailyProductionSolarPanelSelector the solar panel selector
+     * @param dailyProductionDatePicker the date selector
+     * @param placeholderTotalProduktion the label for total production
+     * @param placeholderGennemsnitTime the label for average hourly production
+     * @param placeholderHoejstprod the label for highest hourly production
+     * @param placeholderHoejstprodTime the label for the highest production hour
+     */
     public DailyProductionController(
             SolarSiteManager solarSiteManager,
             BarChart<String, Number> dailyProductionChart,
@@ -49,6 +68,9 @@ public class DailyProductionController {
         this.placeholderHoejstprodTime = placeholderHoejstprodTime;
     }
 
+    /**
+     * Sets up the daily production tab and displays the initial data.
+     */
     public void initialize() {
 
         initializeChart();
@@ -58,8 +80,9 @@ public class DailyProductionController {
         updateDailyProductionChart();
     }
 
-    // Configures the chart.
-
+    /**
+     * Sets the appearance of the daily production chart.
+     */
     private void initializeChart() {
 
         dailyProductionChart.setAnimated(false);
@@ -68,8 +91,10 @@ public class DailyProductionController {
         dailyProductionChart.setVerticalGridLinesVisible(false);
     }
 
-    // Initializes the date and solar panel selectors.
-
+    /**
+     * Sets the earliest available date as the default date
+     * and fills the solar panel selector.
+     */
     private void initializeSelectors() {
 
         dailyProductionDatePicker.setValue(
@@ -78,8 +103,10 @@ public class DailyProductionController {
         updateSolarPanelSelector();
     }
 
-    // Registers listeners for user selections.
-
+    /**
+     * Adds listeners that update the chart when the user
+     * selects a different date or solar panel.
+     */
     private void initializeListeners() {
 
         dailyProductionDatePicker.valueProperty().addListener(
@@ -100,8 +127,12 @@ public class DailyProductionController {
         );
     }
 
-    // Updates available solar panels.
-
+    /**
+     * Updates the solar panel selector with the sites that
+     * have readings on the selected date.
+     *
+     * All solar panels are selected by default.
+     */
     private void updateSolarPanelSelector() {
 
         updatingSelector = true;
@@ -134,8 +165,13 @@ public class DailyProductionController {
         }
     }
 
-    // Updates the daily chart and statistics.
-
+    /**
+     * Updates the chart with the production for all 24 hours
+     * of the selected date.
+     *
+     * Also calculates the total and highest hourly production
+     * used in the statistics below the chart.
+     */
     private void updateDailyProductionChart() {
 
         dailyProductionChart.getData().clear();
@@ -174,7 +210,7 @@ public class DailyProductionController {
         series.setName("Produktion");
 
         double totalProduction = 0;
-        double highestProduction = Double.NEGATIVE_INFINITY;
+        double highestProduction = 0;
         int highestProductionHour = 0;
 
         for (int hour = 0; hour < 24; hour++) {
@@ -184,6 +220,7 @@ public class DailyProductionController {
 
             totalProduction += production;
 
+            // Keeps track of the hour with the highest production
             if (production > highestProduction) {
 
                 highestProduction = production;
@@ -205,8 +242,15 @@ public class DailyProductionController {
         dailyProductionChart.getData().add(series);
     }
 
-    // Calculates hourly production.
-
+    /**
+     * Gets the hourly production for the selected solar site.
+     * If no specific site is selected, all sites are included.
+     *
+     * @param selectedSite the selected site, or null for all sites
+     * @param date the selected date
+     * @param hour the selected hour from 0 to 23
+     * @return the hourly production
+     */
     private double calculateHourlyProduction(
             SolarSite selectedSite, LocalDate date, int hour) {
 
@@ -219,8 +263,14 @@ public class DailyProductionController {
         return selectedSite.calculateHourlyProduction(date, hour);
     }
 
-    // Updates the statistics labels.
-
+    /**
+     * Updates the statistics below the daily production chart.
+     * The average is calculated using all 24 hours of the day.
+     *
+     * @param totalProduction the total production for the day
+     * @param highestProduction the highest hourly production
+     * @param highestProductionHour the hour with the highest production
+     */
     private void updateStatisticsLabels(
             double totalProduction,
             double highestProduction,
@@ -243,8 +293,10 @@ public class DailyProductionController {
                         highestProductionHour + 1));
     }
 
-    // Resets statistics labels.
-
+    /**
+     * Resets the statistics to their default values before
+     * new data is displayed.
+     */
     private void resetStatisticsLabels() {
 
         placeholderTotalProduktion.setText("-");
@@ -253,8 +305,13 @@ public class DailyProductionController {
         placeholderHoejstprodTime.setText("kWh kl. -");
     }
 
-    // Formats production values.
-
+    /**
+     * Formats production values with two decimal places
+     * using the Danish number format.
+     *
+     * @param production the production value to format
+     * @return the formatted production value
+     */
     private String formatProduction(double production) {
 
         return String.format(

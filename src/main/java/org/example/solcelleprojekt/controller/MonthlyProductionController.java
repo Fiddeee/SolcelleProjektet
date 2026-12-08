@@ -1,4 +1,3 @@
-
 package org.example.solcelleprojekt.controller;
 
 import javafx.scene.chart.BarChart;
@@ -10,7 +9,14 @@ import org.example.solcelleprojekt.SolarSite;
 import org.example.solcelleprojekt.SolarSiteManager;
 
 import java.time.YearMonth;
+import java.util.Collections;
 
+/**
+ * Handles the monthly production tab.
+ *
+ * Displays the production of each solar site based on
+ * the month and year selected by the user.
+ */
 public class MonthlyProductionController {
 
     private final SolarSiteManager solarSiteManager;
@@ -19,6 +25,15 @@ public class MonthlyProductionController {
     private final ChoiceBox<String> monthSelector;
     private final ChoiceBox<String> yearSelector;
 
+    /**
+     * Creates the controller using the data and UI elements
+     * passed from the MainController.
+     *
+     * @param solarSiteManager the manager containing the solar sites
+     * @param monthlyProductionChart the chart for monthly production
+     * @param monthSelector the selector for months
+     * @param yearSelector the selector for years
+     */
     public MonthlyProductionController(
             SolarSiteManager solarSiteManager,
             BarChart<String, Number> monthlyProductionChart,
@@ -31,6 +46,9 @@ public class MonthlyProductionController {
         this.yearSelector = yearSelector;
     }
 
+    /**
+     * Sets up the monthly production tab and displays the initial data.
+     */
     public void initialize() {
 
         initializeChart();
@@ -40,8 +58,9 @@ public class MonthlyProductionController {
         updateMonthlyProductionChart();
     }
 
-    // Configures the monthly production chart.
-
+    /**
+     * Sets the appearance of the monthly production chart.
+     */
     private void initializeChart() {
 
         monthlyProductionChart.setAnimated(false);
@@ -53,8 +72,12 @@ public class MonthlyProductionController {
         monthlyProductionChart.setBarGap(0);
     }
 
-    // Initializes month and year selectors.
-
+    /**
+     * Fills the month selector with all months and the year
+     * selector with the years found in the loaded measurements.
+     *
+     * July and the earliest available year are selected by default.
+     */
     private void initializeSelectors() {
 
         monthSelector.getItems().addAll(
@@ -78,15 +101,17 @@ public class MonthlyProductionController {
             }
         }
 
-        yearSelector.getItems().sort(String::compareTo);
+        Collections.sort(yearSelector.getItems());
 
         monthSelector.setValue("Juli");
 
         yearSelector.getSelectionModel().selectFirst();
     }
 
-    // Registers listeners for month and year selections.
-
+    /**
+     * Adds listeners that update the chart when the user
+     * selects a different month or year.
+     */
     private void initializeListeners() {
 
         monthSelector.valueProperty().addListener(
@@ -100,8 +125,12 @@ public class MonthlyProductionController {
         );
     }
 
-    // Updates the monthly production chart.
-
+    /**
+     * Calculates and displays the production of each solar site
+     * for the selected month and year.
+     *
+     * Only sites with a production greater than zero are displayed.
+     */
     private void updateMonthlyProductionChart() {
 
         monthlyProductionChart.getData().clear();
